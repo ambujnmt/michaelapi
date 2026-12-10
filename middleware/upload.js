@@ -2,7 +2,8 @@ const multer = require('multer')
 const path = require('path')
 const fs = require('fs')
 
-function createUpload(folder) {
+// maxSize: bytes per file (default 5 MB). Property images use 2 MB.
+function createUpload(folder, maxSize = 5 * 1024 * 1024) {
   const uploadDir = path.join(__dirname, '../uploads', folder)
   if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true })
 
@@ -19,7 +20,7 @@ function createUpload(folder) {
     ok ? cb(null, true) : cb(new Error('Only image files allowed'))
   }
 
-  return multer({ storage, fileFilter, limits: { fileSize: 5 * 1024 * 1024 } })
+  return multer({ storage, fileFilter, limits: { fileSize: maxSize } })
 }
 
 // Same disk-storage pattern as createUpload, but accepts video files

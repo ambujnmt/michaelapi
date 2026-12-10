@@ -7,7 +7,7 @@ const {
   getAllProperties, getPropertyById, createProperty, updateProperty, deleteProperty,
   uploadBanner, getGalleryImages, uploadGalleryImages, deleteGalleryImage,
   getApartmentImages, uploadApartmentImages, deleteApartmentImage,
-  updateHomepageOrder, updatePremium
+  updateHomepageOrder, updatePremium, updateListOrder
 } = require('../controllers/propertyController')
 const {
   getAllInquiries, getInquiryById, updateInquiryStatus, deleteInquiry
@@ -41,7 +41,7 @@ const { getPrivacyPage, updatePrivacyPage } = require('../controllers/privacyCon
 const { getImpressumPage, updateImpressumPage } = require('../controllers/impressumController')
 const createUpload = require('../middleware/upload')
 const { createVideoUpload } = require('../middleware/upload')
-const uploadProperties   = createUpload('properties')
+const uploadProperties   = createUpload('properties', 2 * 1024 * 1024) // max 2 MB per image
 const uploadSliders      = createUpload('sliders')
 const uploadTestimonials = createUpload('testimonials')
 const uploadBlogs        = createUpload('blogs')
@@ -81,6 +81,7 @@ router.get('/properties/:id', getPropertyById)
 router.post('/properties', createProperty)
 router.put('/properties/:id', updateProperty)
 router.patch('/properties/:id/homepage-order', updateHomepageOrder)
+router.patch('/properties/:id/list-order', updateListOrder)
 router.patch('/properties/:id/premium', updatePremium)
 router.delete('/properties/:id', deleteProperty)
 

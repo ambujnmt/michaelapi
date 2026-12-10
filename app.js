@@ -12,7 +12,13 @@ app.use(cors())
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
+// Upload filenames are unique (timestamp + random, see middleware/upload.js),
+// so a file at a given URL never changes — let browsers cache it long-term
+// instead of re-downloading every image/video on each visit.
+app.use('/uploads', express.static(path.join(__dirname, 'uploads'), {
+  maxAge: '30d',
+  immutable: true,
+}))
 
 app.get('/', (req, res) => {
   res.json({ message: 'API Running Successfully' })

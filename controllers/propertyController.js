@@ -32,7 +32,7 @@ function resolveSlug(title, id, excludeId, cb) {
 }
 
 // The homepage showcase holds at most this many properties.
-const HOMEPAGE_LIMIT = 3
+const HOMEPAGE_LIMIT = 20
 
 // Calls cb(err, ok) — ok=false when turning show_on_homepage on would exceed
 // HOMEPAGE_LIMIT. excludeId is the property being saved (0 for a new one).
@@ -187,6 +187,19 @@ exports.updateHomepageOrder = (req, res) => {
     if (err) return res.status(500).json({ success: false, message: 'Server Error' })
     if (result.affectedRows === 0) return res.status(404).json({ success: false, message: 'Property not found' })
     res.json({ success: true, message: 'Homepage order updated', homepage_order: value })
+  })
+}
+
+// PATCH /properties/:id/list-order — position on the properties list page /immobilien
+// (1 = first). 0 / empty clears it (shown after the ordered ones, oldest first).
+exports.updateListOrder = (req, res) => {
+  const { id } = req.params
+  const order = parseInt(req.body.list_order, 10)
+  const value = Number.isFinite(order) && order > 0 ? order : 0
+  db.query('UPDATE properties SET list_order = ? WHERE id = ?', [value, id], (err, result) => {
+    if (err) return res.status(500).json({ success: false, message: 'Server Error' })
+    if (result.affectedRows === 0) return res.status(404).json({ success: false, message: 'Property not found' })
+    res.json({ success: true, message: 'List order updated', list_order: value })
   })
 }
 

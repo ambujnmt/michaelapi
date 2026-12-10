@@ -100,6 +100,9 @@ pool.query('SELECT 1', (err) => {
   // Position in the homepage showcase (1 = first). 0 = no order set => shown
   // after the ordered ones, newest-first.
   ensureColumn('properties', 'homepage_order', `homepage_order INT NOT NULL DEFAULT 0`)
+  // Position on the properties list page /immobilien (1 = first). 0 = no order
+  // set => shown after the ordered ones, oldest first (new ones at the end).
+  ensureColumn('properties', 'list_order', `list_order INT NOT NULL DEFAULT 0`)
   ensureColumn('properties', 'location_details', `location_details LONGTEXT`)
   ensureColumn('properties', 'features', `features LONGTEXT`)
   ensureColumn('properties', 'information', `information LONGTEXT`)
